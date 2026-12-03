@@ -23,23 +23,24 @@
   <meta name="twitter:title" content="Reservas y cumpleaños · Tirúa, Pirque">
   <meta name="twitter:description" content="Solicita tu mesa o celebración de cumpleaños en Tirúa. El bar confirma la disponibilidad por Instagram.">
   <meta name="twitter:image" content="https://tirua-website.vercel.app/assets/brand/tirua-bosque-whatsapp-20261108.jpg">
-  <meta name="theme-color" content="#f4edcf">
+  <meta name="theme-color" content="#0A0907">
   <meta name="color-scheme" content="light">
   <link rel="icon" type="image/png" href="assets/brand/favicon.png">
   <link rel="preload" href="assets/fonts/YoungSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/AlegreyaSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
-  <script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q==='oscuro'||q==='claro'){localStorage.setItem('tirua-tema',q);}var t=localStorage.getItem('tirua-tema');if(t==='oscuro'){document.documentElement.setAttribute('data-tema','oscuro');var m=document.querySelector('meta[name=theme-color]');if(m){m.content='#000000';}}}catch(e){}})();</script>
+  <script>(function(){try{var q=new URLSearchParams(location.search).get('tema');if(q==='oscuro'||q==='claro'){localStorage.setItem('tirua-tema',q);}var t=localStorage.getItem('tirua-tema')||'oscuro';if(t==='oscuro'){document.documentElement.setAttribute('data-tema','oscuro');var m=document.querySelector('meta[name=theme-color]');if(m){m.content='#0A0907';}}}catch(e){}})();</script>
   <link rel="stylesheet" href="css/styles.css?v=20261107b">
   <link rel="stylesheet" href="css/reservas-campo.css?v=20261107a">
   <link rel="stylesheet" href="css/fondo.css?v=20261108b">
+  <link rel="stylesheet" href="css/fondo-marca.css?v=20261203a">
 </head>
 <body data-pagina="reservar">
   <!-- Fondo continuo (css/fondo.css), el mismo del inicio. Solo decorativo. -->
   <div class="fondo-vivo" aria-hidden="true">
     <div class="fondo-vivo__profundidad"><picture>
-      <source media="(max-width: 700px)" srcset="assets/img/bosque-tirua-movil-20261108.webp">
-      <img class="fondo-vivo__imagen" src="assets/img/bosque-tirua-20261108.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+      <source media="(max-width: 700px)" srcset="assets/img/fondo-tirua-noche-movil.webp">
+      <img class="fondo-vivo__imagen" src="assets/img/fondo-tirua-noche.webp" alt="" width="2400" height="1600" fetchpriority="high" decoding="async">
     </picture></div>
   </div>
   <a class="saltar" href="#contenido">Saltar al contenido</a>

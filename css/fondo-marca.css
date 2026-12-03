@@ -1,0 +1,65 @@
+/* Fondo de marca Tirua (2026-12-03, skill tirua-marca): negro cálido con un halo ámbar tenue y grano fino.
+   Imagen generada por código (sin foto ni IA): assets/img/fondo-tirua-noche*.webp.
+   Se carga DESPUÉS de css/fondo.css y reemplaza su paleta clara por la de la marca:
+   negro-tirua #0A0907 · negro-calido #120E0B · amarillo-tirua #FFE57A · amarillo-suave #EFD68A ·
+   naranja-acento #E39B4B · hueso #F4EFE6 · ceniza #C9C1B4. */
+:root, :root[data-tema="oscuro"] {
+  --suelo: #0A0907;
+  --fondo: #0A0907; --fondo-2: #120E0B; --fondo-3: #1B1510;
+  --tinta: #F4EFE6; --tinta-2: #C9C1B4; --tinta-3: #A39A8C;
+  --tinta-rgb: 244 239 230; --fondo-rgb: 10 9 7;
+  --acento: #FFE57A; --acento-rgb: 255 229 122;
+  --linea: rgb(244 239 230 / .14); --linea-fuerte: rgb(244 239 230 / .38);
+  color-scheme: dark;
+}
+html, .fondo-vivo { background: #0A0907; }
+.fondo-vivo__imagen { animation-duration: 2.4s; }
+
+/* Logo en blanco (la versión transparente de siempre) y títulos en amarillo Tirua. */
+img[data-logo], .hero img[data-logo] { filter: none !important; }
+.titular, .titular--medio, .rsv__titulo, .reservas__titulo, .delivery__titulo, .sede__nombre, .mapa__texto { color: #FFE57A; }
+.hero__frase { color: #EFD68A; }
+
+/* Botones: principal amarillo con texto negro; secundario de línea en hueso. */
+.btn--principal, .hero .btn--principal { background: #FFE57A; border-color: #FFE57A; color: #0A0907; }
+.btn--principal::before { background: #F4EFE6; }
+.btn--principal:hover, .btn--principal:focus-visible { color: #0A0907; }
+.hero .btn--linea { color: #F4EFE6; border-color: rgb(244 239 230 / .45); background: rgb(10 9 7 / .25); }
+
+/* Velos de las secciones: negro cálido translúcido en vez de crema. */
+.aviso { color: #C9C1B4; }
+.cabecera.es-solida .cabecera__fila, .cabecera.menu-abierto .cabecera__fila { background: rgb(10 9 7 / .86); }
+.novedades { background: rgb(10 9 7 / .3); }
+.seccion:not(.carta) { background: rgb(10 9 7 / .55); }
+.rsv { background: rgb(10 9 7 / .55); }
+.pie { background: rgb(10 9 7 / .82); }
+.sede, .delivery__caja, .pedido { background: rgb(18 14 11 / .9); }
+@media (max-width: 700px) {
+  .seccion:not(.carta), .rsv { background: rgb(10 9 7 / .62); }
+}
+
+/* Reservas y mapa: el verde bosque anterior pasa a la paleta de la marca. */
+.reservas { background: transparent; }
+.reservas__accion, :root[data-tema="oscuro"] .reservas__accion {
+  background: rgb(18 14 11 / .82); color: #FFE57A; border-color: rgb(255 229 122 / .45);
+}
+@media (hover: hover) { .reservas__accion:hover { background: #FFE57A; color: #0A0907; } }
+.rsv, :root[data-tema="oscuro"] .rsv {
+  --tinta: #F4EFE6; --tinta-2: #C9C1B4; --tinta-3: #A39A8C; --tinta-rgb: 244 239 230;
+  --linea: rgb(244 239 230 / .14); --linea-fuerte: rgb(244 239 230 / .34);
+  background: rgb(10 9 7 / .6);
+}
+.rsv::before, :root[data-tema="oscuro"] .rsv::before { opacity: 0; }
+.rsv .etapa--abierta { border-color: rgb(255 229 122 / .55); box-shadow: none; }
+.rsv .etapa--lista:not(.etapa--abierta) .etapa__n { background: #1B1510; color: #FFE57A; border-color: rgb(255 229 122 / .4); }
+.rsv .campo__in, :root[data-tema="oscuro"] .rsv .campo__in { background: #120E0B; }
+.rsv .etapa--abierta .etapa__n, :root[data-tema="oscuro"] .rsv .etapa--abierta .etapa__n, :root[data-tema="oscuro"] .hv__reservar { color: #0A0907; }
+.instagram-reserva { background: #FFE57A; color: #0A0907; }
+@media (hover: hover) { .instagram-reserva:not([aria-disabled="true"]):hover { background: #F4EFE6; color: #0A0907; } }
+.cinta--inicio { border-color: rgb(255 229 122 / .18); background: linear-gradient(90deg, transparent, rgb(255 229 122 / .05), transparent); }
+.cinta--inicio .cinta__item::after { background: #E39B4B; }
+.mapa .sede { background: radial-gradient(ellipse at 50% 0, rgb(255 229 122 / .07), transparent 62%), #120E0B; border-color: rgb(255 229 122 / .25); box-shadow: none; }
+.mapa .sede::before { border-color: rgb(255 229 122 / .12); }
+.mapa .sede .btn { background: #FFE57A; color: #0A0907; border-color: #FFE57A; box-shadow: none; }
+.sede__flecha { background: #0A0907; color: #FFE57A; }
+:root[data-tema="oscuro"] .btn--principal:hover, :root[data-tema="oscuro"] .btn--principal:focus-visible { color: #0A0907; }
