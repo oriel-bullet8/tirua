@@ -32,7 +32,7 @@ Con el servidor andando, **una prueba por vez** (se pisan las capturas y el CPU 
 ```bash
 npm run test:recursos         # todos los js/css/assets/páginas responden 200 (el chequeo de los 404)
 npm run test:carta            # carta.html (versión tradicional) y su PDF contra la captura de Justo
-npm run test:baraja           # baraja: 4 mazos + Bebestibles en 3, joker, búsqueda, teclado, fluidez, 250 cartas
+npm run test:baraja           # baraja: 4 mazos + Bebestibles en 3, joker, búsqueda, teclado, fluidez, todas las cartas de datos/carta.json
 npm run test:historias        # «Novedades» del hero y el enlace @bartirua
 npm run test:instagram-sync   # sincronización de Instagram (inactiva)
 npm run test:reservas         # reservar en cascada: mensaje en vivo, «Enviar por Instagram», teclado, «hoy»

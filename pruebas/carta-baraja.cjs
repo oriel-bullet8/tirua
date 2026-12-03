@@ -1,4 +1,4 @@
-// Prueba de la baraja del inicio con la carta completa: portal → «Escoger mazo» → mazo, 251 cartas, 4 palos, 27 secciones,
+// Prueba de la baraja del inicio con la carta completa: portal → «Escoger mazo» → mazo, todas las cartas de datos/carta.json, 4 palos, sus secciones,
 // fotos, reverso con precio, búsqueda, joker y rendimiento (solo se montan las cartas cercanas a la activa).
 // Uso: node pruebas/carta-baraja.cjs   (servidor: python3 servir.py; BASE=http://127.0.0.1:4195/ por defecto)
 // Referencia: datos/carta.json (la carta generada desde la captura de Justo; va en el repo).
@@ -7,6 +7,7 @@ const CARTA = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'ca
 const secciones = CARTA.bloques.flatMap((b) => b.secciones);          // {id, nombre, productos[]}
 const productos = secciones.flatMap((s) => s.productos);
 const PALOS = { compartir: ['para-picar', 'entradas-frias', 'papitas-para-compartir'], individuales: ['sushi', 'ensaladas', 'sandwich', 'pizzas'], postres: ['postres'] };
+for (const k of Object.keys(PALOS)) PALOS[k] = PALOS[k].filter((id) => secciones.some((s) => s.id === id));   // una sección sin productos disponibles no se genera (datos/no-disponibles.json)
 PALOS.bebestibles = secciones.map((s) => s.id).filter((id) => !Object.values(PALOS).flat().includes(id));
 const MAZOS = { cocteleria: ['cocteleria-de-autor', 'cocteleria-internacional', 'rincon-de-los-sour', 'spritz', 'mocktail'],
   destilados: ['vodka', 'gin', 'pisco', 'whisky', 'ron', 'tequila', 'shot', 'jarras-y-licores', 'espumantes', 'vino'],
@@ -182,6 +183,8 @@ const elegir = async (page, palo) => {
       await ctx.close();
     }
     // Joker escondido en el mazo: aparece por sorteo, boca abajo, se descubre al detenerse en él y no cuenta como carta de la carta
+    // (js/baraja.js solo lo esconde en mazos de 4 cartas o más; Postres quedó con 3 tras datos/no-disponibles.json, así que se prueba en Para compartir)
+    const JOKER_MAZO = 'compartir';
     {
       const buscarJoker = async (page, max) => { for (let i = 0; i < max; i++) { if ((await contador(page)) === 'Joker') { return i; } await page.keyboard.press('ArrowRight'); await page.waitForTimeout(40); } return -1; };
       for (const [etq, azar, esperado] of [['sale (azar 0,01)', 0.01, true], ['no sale (azar 0,99)', 0.99, false]]) {
@@ -190,9 +193,9 @@ const elegir = async (page, palo) => {
         await page.goto(BASE, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.getElementById('carta').scrollIntoView({ behavior: 'instant' }));
         await page.click('#abrir'); await page.waitForSelector('#mazos:not([hidden])'); await page.waitForTimeout(700);
-        await elegir(page, 'postres');
-        const k = await buscarJoker(page, 9);
-        chequea(`[joker] mazo de postres con ${etq}: ${esperado ? 'el Joker está escondido dentro del mazo' : 'el mazo no lleva joker'}`, esperado ? (k >= 3) : (k === -1), k);
+        await elegir(page, JOKER_MAZO);
+        const k = await buscarJoker(page, 20);
+        chequea(`[joker] mazo «${JOKER_MAZO}» con ${etq}: ${esperado ? 'el Joker está escondido dentro del mazo' : 'el mazo no lleva joker'}`, esperado ? (k >= 3) : (k === -1), k);
         if (esperado) {
           await page.waitForTimeout(250);
           chequea('[joker] al llegar aún está boca abajo y no adelanta el premio', await page.evaluate(() => document.querySelector('#p-joker').hidden && !!document.querySelector('.br-card--joker.br-is-active')));
@@ -200,7 +203,7 @@ const elegir = async (page, palo) => {
           const r = await page.evaluate(() => ({ txt: document.querySelector('#p-joker').textContent, vis: !document.querySelector('#p-joker').hidden && getComputedStyle(document.querySelector('.br-panel__producto')).opacity === '1', vistos: sessionStorage.getItem('br-jokers') }));
           chequea('[joker] tras detenerse se da vuelta y muestra el texto del premio configurado en datos.js', r.vis && /Te salió el Joker/.test(r.txt) && r.vistos === '1', r);
           await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500);
-          const c2 = await contador(page), n = nPalo('postres');
+          const c2 = await contador(page), n = nPalo(JOKER_MAZO);
           chequea('[joker] el Joker no cuenta en «N de ' + n + '» (la carta siguiente no se salta ningún número)', new RegExp('^\\d+ de ' + n + '$').test(c2) && parseInt(c2, 10) === k + 1, { k, c2 });
         }
         await ctx.close();
@@ -212,8 +215,8 @@ const elegir = async (page, palo) => {
         await page.goto(BASE, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.getElementById('carta').scrollIntoView({ behavior: 'instant' }));
         await page.click('#abrir'); await page.waitForSelector('#mazos:not([hidden])'); await page.waitForTimeout(700);
-        await elegir(page, 'postres');
-        chequea('[joker] con el tope de 1 por visita alcanzado no vuelve a salir', (await buscarJoker(page, 9)) === -1);
+        await elegir(page, JOKER_MAZO);
+        chequea('[joker] con el tope de 1 por visita alcanzado no vuelve a salir', (await buscarJoker(page, 20)) === -1);
         await ctx.close();
       }
     }

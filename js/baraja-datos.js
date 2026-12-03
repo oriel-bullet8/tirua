@@ -29,7 +29,7 @@ window.DATOS_BARAJA = {
 
   /*
    * MAZOS que se ofrecen al «Abrir la carta» (paso «Escoger mazo»).
-   * Cada categoría es un mazo, salvo las que se parten aquí: solo Bebestibles (196 cartas) se divide en tres.
+   * Cada categoría es un mazo, salvo las que se parten aquí: solo Bebestibles se divide en tres.
    * `secciones` son los ids de js/baraja-productos.js → secciones.
    */
   mazos: [

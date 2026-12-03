@@ -17,7 +17,8 @@ Sitio estático (HTML/CSS/JS, sin build). `index.html`:
 - **Reservas** (`reservar.html`, cascada personas → fecha → hora → datos): el bar confirma a mano. El envío es por **Instagram**: «Enviar por Instagram» copia la solicitud y abre el chat `https://ig.me/m/bartirua`; la persona la pega y la envía.
 
 ## Datos de la carta (Justo)
-Fuente: carta pública de Justo del bar, capturada el 2026-11-07 (`archivo/2026-11-07-justo/`, fuera de Git). `npm run carta:construir` genera `js/baraja-productos.js`, `js/carta-datos.js`, `datos/carta.json` y `assets/carta/*.webp`. **250 productos** (165 con foto, 85 sin foto), 27 secciones.
+Fuente: carta pública de Justo del bar, capturada el 2026-11-07 (`archivo/2026-11-07-justo/`, fuera de Git). `npm run carta:construir` genera `js/baraja-productos.js`, `js/carta-datos.js`, `datos/carta.json` y `assets/carta/*.webp`. **163 productos** (113 con foto), 26 secciones.
+- **No disponibles (2026-12-03, Juls):** 87 productos que Justo todavía lista pero el bar no tiene (Terremoto, agregado de guacamole, fondos viejos bajo «Sushi», ensaladas, Kross, etc.) están en `datos/no-disponibles.json` y el generador los deja fuera. Para volver a mostrar uno, se saca de esa lista. «Ensaladas» quedó vacía y no se muestra. Postres quedó con 3 cartas, así que ahí no sale el Joker (solo se esconde en mazos de 4 o más).
 - Los nombres de secciones son los de Justo, sin correcciones («Entradas Frias», «Shop»).
 - **Cafetería** va dentro de bebestibles, como en Justo.
 - **Eventos especiales no son carta** (HALLOWEEN; McTirúa y grupo 80 no tienen sección en Justo): se dejan fuera.
