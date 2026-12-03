@@ -9,7 +9,8 @@ Salidas : js/carta-datos.js          → window.TIRUA_CARTA (bloques → seccion
 Uso     : python3 scripts/carta-construir.py [carpeta_captura]
           (por defecto archivo/2026-11-07-justo; los originales no van en el repo)
 Solo LEE la captura; no inventa nada: nombre, descripción, precio y foto son los de Justo.
-Se excluyen los ítems internos de Justo (promos, agregados, eventos), que no pertenecen a ninguna sección de la carta.
+Se excluyen los ítems internos de Justo (promos, agregados, eventos), que no pertenecen a ninguna sección de la carta,
+y los productos no disponibles listados en datos/no-disponibles.json.
 """
 import json, os, sys, glob, re
 from PIL import Image, ImageOps
@@ -32,6 +33,10 @@ BLOQUES = [
 # Eventos especiales y promos no son carta (decisión de Pablo, 2026-11-07): se dejan fuera aunque Justo los liste en una sección.
 EVENTOS = {'HALLOWEEN'}
 es_evento = lambda p: p['nombre'].strip().upper() in EVENTOS
+# Productos que Justo todavía lista pero que el bar NO tiene disponibles (decisión de Juls, 2026-12-03): datos/no-disponibles.json.
+_nd = json.load(open(os.path.join(RAIZ, 'datos', 'no-disponibles.json'), encoding='utf-8')); _nd.pop('_nota', None)
+NO_DISPONIBLES = {(sec, nom) for sec, noms in _nd.items() for nom in noms}
+fuera = lambda p, sn: es_evento(p) or (sn, p['nombre'].strip()) in NO_DISPONIBLES
 
 archivo = glob.glob(os.path.join(FUENTE, 'carta-justo-*.json'))[0]
 datos = json.load(open(archivo, encoding='utf-8'))
@@ -60,7 +65,7 @@ for bid, bnombre, secciones in BLOQUES:
     for sn in secciones:
         productos = []
         for p in datos['productos']:
-            if p['secciones'] != [sn] or es_evento(p):
+            if p['secciones'] != [sn] or fuera(p, sn):
                 continue
             f = foto(p)
             item = {'id': p['id'], 'nombre': p['nombre'].strip()}
@@ -71,6 +76,8 @@ for bid, bnombre, secciones in BLOQUES:
             if f:
                 item['foto'] = f['src']; item['w'] = f['w']; item['h'] = f['h']; con_foto += 1
             productos.append(item); total += 1
+        if not productos:
+            continue  # sección vacía (todo no disponible): no se muestra
         bloque['secciones'].append({'id': re.sub(r'[^a-z0-9]+', '-', sn.lower().replace('á', 'a').replace('é', 'e').replace('í', 'i').replace('ó', 'o').replace('ú', 'u')).strip('-'),
                                     'nombre': sn, 'productos': productos})
     salida.append(bloque)
@@ -110,7 +117,7 @@ for palo, secciones in PALOS:
         bsecs.append({'id': re.sub(r'[^a-z0-9]+', '-', sn.lower().replace('á','a').replace('é','e').replace('í','i').replace('ó','o').replace('ú','u')).strip('-'),
                       'nombre': sn, 'categoria': palo})
         for p in datos['productos']:
-            if p['secciones'] != [sn] or es_evento(p):
+            if p['secciones'] != [sn] or fuera(p, sn):
                 continue
             vistos.add(p['id'])
             d = {'categoria': palo, 'seccion': bsecs[-1]['id'], 'nombre': p['nombre'].strip(), 'justo': sn, 'precio': p['precio'] or None, 'etiquetas': []}
@@ -128,6 +135,8 @@ for palo, secciones in PALOS:
                         d['imagen'] = {'src': f'assets/carta/{p["id"]}.webp', 'alt': p['nombre'].strip(), 'ancho': im.width, 'alto': im.height, 'posicion': '50% 45%'}
                 arte[d['id']] = {'escena': escena(p['id']), 'plano': bool(p['foto'])}
             bprods.append(d)
+        if not any(d['seccion'] == bsecs[-1]['id'] for d in bprods):
+            bsecs.pop()  # sección vacía (todo no disponible): no se muestra
 assert len(bprods) == total, (len(bprods), total)
 assert len(DESTACADAS) == sum(1 for d in bprods if d['id'].startswith('beb-')), 'faltan destacadas'
 js2 = ('// PRODUCTOS DE LA BARAJA (generado por scripts/carta-construir.py; no editar a mano).\n'
